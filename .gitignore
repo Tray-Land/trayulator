@@ -10,6 +10,9 @@ AppPackages/
 *.appxbundle
 *.pfx
 
+# Nested clone used for building packages
+/AppX/
+
 # Logs
 *.log
 
