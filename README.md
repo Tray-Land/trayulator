@@ -54,7 +54,7 @@ cargo test           # engine, history and editing tests
 
 `cargo run` also works, but unpackaged: settings don't persist and **Start with Windows** is unavailable.
 
-`.\build-msix-for-gh.ps1` builds signed x64 and ARM64 MSIX packages into `AppPackages\GitHub` and drafts a GitHub release with them (`-SkipRelease` stops after signing). It needs both Rust targets (`rustup target add x86_64-pc-windows-msvc aarch64-pc-windows-msvc`) and the maintainer's `sign-msix` PowerShell function. The release tag comes from the version in `Package.appxmanifest`, which must match `Cargo.toml`.
+`.\build-msix-for-gh.ps1` builds x64 and ARM64 with cargo, bundles them into one signed `.msixbundle` plus an auto-updating `Trayulator.appinstaller` feed in `AppPackages\GitHub`, and drafts a GitHub release with both (`-SkipRelease` stops after signing; `-SkipRelease -NoSign -OutputRoot <dir>` checks the build without signing). It needs both Rust targets (`rustup target add x86_64-pc-windows-msvc aarch64-pc-windows-msvc`) and the maintainer's `sign-msix` PowerShell function. The release tag comes from the version in `Package.appxmanifest`, which must match `Cargo.toml`. Publish the draft without changing its tag, then run `.\build-msix-for-gh.ps1 -VerifyPublished`.
 
 Right-click the tray icon for **Settings** and **Exit**.
 
