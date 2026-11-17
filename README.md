@@ -40,6 +40,10 @@ Numbers use `.` for decimals and `,` between function arguments. Results are sho
 | Escape | Leave settings or history, or hide the flyout |
 | Alt+Left or the mouse's back button | Leave settings or history |
 
+## Install
+
+[<img src="docs/MSIX.svg" alt="Install Trayulator (MSIX)" width="212">](https://github.com/TheJoeFin/trayulator/releases/latest/download/Trayulator.appinstaller)
+
 ## Build and run
 
 Runs on Windows 10 1809 or later, x64 or ARM64. The acrylic backdrop needs Windows 11 22H2; earlier versions get a solid background.
